@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 大阪 5 天自由行</title>
+  <style>
+    :root {
+      --bg: #F6F4EF;
+      --surface: #EFECE6;
+      --text: #161616;
+      --muted: #5C5953;
+      --accent: #B33A2B;
+      --line: #D4CFC4;
+      --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+      --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 15px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 5rem;
+    }
+
+    /* Header */
+    header {
+      border-bottom: 1.5px solid var(--text);
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .btn {
+      background: transparent;
+      border: 1px solid var(--text);
+      color: var(--text);
+      padding: 0.45rem 0.9rem;
+      font-size: 0.85rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .btn-accent {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-accent:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* Nav Tabs */
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.75rem;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 2rem;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 0.6rem 0;
+      margin-bottom: -1px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    nav button:hover {
+      color: var(--text);
+    }
+
+    nav button.active {
+      color: var(--text);
+      font-weight: 600;
+      border-bottom-color: var(--accent);
+    }
+
+    /* Summary Strip */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .summary-item .label {
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    .summary-item .value {
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .summary-item .sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Day Cards (Editorial horizontal rows with thin dividers) */
+    .day-block {
+      border-bottom: 1px solid var(--line);
+      padding: 1.75rem 0;
+    }
+
+    .day-block:first-child {
+      padding-top: 0.25rem;
+    }
+
+    .day-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .day-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+
+    .day-number {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .day-date {
+      font-size: 0.9rem;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+
+    .day-theme {
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .stay-tag {
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-left: 2px solid var(--line);
+      padding-left: 0.65rem;
+    }
+
+    .route-line {
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 1.1rem;
+      padding-left: 0.85rem;
+      border-left: 2px solid var(--accent);
+    }
+
+    .day-note-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px dashed var(--line);
+      padding: 0.4rem 0;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text);
+      margin-bottom: 1.15rem;
+      resize: vertical;
+      min-height: 2.2rem;
+    }
+
+    .day-note-input:focus {
+      outline: none;
+      border-bottom-color: var(--accent);
+    }
+
+    /* Inline Meals Grid */
+    .meals-inline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.25rem;
+      background: var(--surface);
+      padding: 1rem 1.15rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .meal-cell .meal-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .meal-cell input,
+    .meal-cell textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--line);
+      padding: 0.28rem 0;
+      font-family: inherit;
+      color: var(--text);
+    }
+
+    .meal-cell input {
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .meal-cell textarea {
+      font-size: 0.83rem;
+      color: var(--muted);
+      resize: vertical;
+      min-height: 2.4rem;
+      line-height: 1.45;
+    }
+
+    .meal-cell input:focus,
+    .meal-cell textarea:focus {
+      outline: none;
+      border-bottom-color: var(--text);
+      color: var(--text);
+    }
+
+    /* Meals Table Tab */
+    .section-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .meal-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 2rem;
+    }
+
+    .meal-table th,
+    .meal-table td {
+      border-bottom: 1px solid var(--line);
+      padding: 0.9rem 0.75rem;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    .meal-table th {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+      border-bottom: 1.5px solid var(--text);
+      font-weight: 600;
+    }
+
+    .meal-table td.day-col {
+      width: 110px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .meal-table td.type-col {
+      width: 72px;
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .meal-table input,
+    .meal-table textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px dashed var(--line);
+      padding: 0.25rem 0;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .meal-table textarea {
+      min-height: 2.3rem;
+      resize: vertical;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .meal-table input:focus,
+    .meal-table textarea:focus {
+      outline: none;
+      border-bottom-style: solid;
+      border-bottom-color: var(--accent);
+      color: var(--text);
+    }
+
+    /* Budget Tab */
+    .budget-overview {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .budget-stat .label {
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .budget-stat .num {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+    }
+
+    .budget-stat input.budget-input {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--text);
+      width: 180px;
+      color: var(--text);
+      padding-bottom: 0.1rem;
+    }
+
+    .budget-stat input.budget-input:focus {
+      outline: none;
+      border-bottom-color: var(--accent);
+    }
+
+    .budget-form {
+      display: grid;
+      grid-template-columns: 110px 1fr 140px auto;
+      gap: 0.75rem;
+      align-items: end;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .budget-form label {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .budget-form select,
+    .budget-form input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--line);
+      padding: 0.45rem 0;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .budget-form select:focus,
+    .budget-form input:focus {
+      outline: none;
+      border-bottom-color: var(--accent);
+    }
+
+    .expense-list {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .expense-list th,
+    .expense-list td {
+      border-bottom: 1px solid var(--line);
+      padding: 0.65rem 0.5rem;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    .expense-list th {
+      font-size: 0.75rem;
+      color: var(--muted);
+      border-bottom: 1.5px solid var(--text);
+    }
+
+    .expense-list td.amount-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    .del-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .del-btn:hover {
+      color: var(--accent);
+    }
+
+    /* Info Tab */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.5rem;
+    }
+
+    .info-section {
+      border-top: 1.5px solid var(--text);
+      padding-top: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .info-section h2 {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .info-section ul {
+      list-style: none;
+    }
+
+    .info-section li {
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.9rem;
+    }
+
+    .info-section li:last-child {
+      border-bottom: none;
+    }
+
+    .info-section strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .reset-zone {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--text);
+      color: var(--bg);
+      padding: 0.65rem 1.1rem;
+      font-size: 0.85rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 780px) {
+      .summary-strip,
+      .budget-overview,
+      .info-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .budget-form {
+        grid-template-columns: 1fr;
+      }
+
+      .meal-table thead {
+        display: none;
+      }
+
+      .meal-table tr {
+        display: block;
+        border-bottom: 1px solid var(--line);
+        padding: 0.75rem 0;
+      }
+
+      .meal-table td {
+        display: block;
+        border: none;
+        padding: 0.25rem 0;
+        width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="eyebrow">2027.02.24 — 02.28 · Personal Itinerary</div>
+        <h1>大阪 5 天自由行</h1>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-accent" id="exportBtn">匯出純文字行程</button>
+      </div>
+    </header>
+
+    <nav>
+      <button class="active" data-tab="itinerary">5 天動線總覽</button>
+      <button data-tab="meals">三餐規劃表</button>
+      <button data-tab="budget">單人預算記帳本</button>
+      <button data-tab="info">住宿與航廈必查提醒</button>
+    </nav>
+
+    <section class="summary-strip">
+      <div class="summary-item">
+        <div class="label">去程航班 · 2/24 (三)</div>
+        <div class="value">AK170 馬來西亞亞洲航空</div>
+        <div class="sub">09:00 高雄小港國際航廈 → 13:10 關西 T1</div>
+      </div>
+      <div class="summary-item">
+        <div class="label">回程航班 · 2/28 (日)</div>
+        <div class="value">IT285 台灣虎航</div>
+        <div class="sub">11:30 關西 T1 → 14:00 高雄小港國際航廈</div>
+      </div>
+      <div class="summary-item">
+        <div class="label">全程住宿 (4 晚)</div>
+        <div class="value">Tabi Time Tamadehigashi</div>
+        <div class="sub">〒557-0043 大阪市西成區玉出東 1-8-24</div>
+      </div>
+      <div class="summary-item">
+        <div class="label">預估總花費（記帳本）</div>
+        <div class="value" id="topSpent">NT$ 0</div>
+        <div class="sub" id="topBudgetSub">尚未設定總預算</div>
+      </div>
+    </section>
+
+    <!-- Tab 1: Itinerary -->
+    <main id="tab-itinerary" class="tab-panel active">
+      <div id="daysContainer"></div>
+    </main>
+
+    <!-- Tab 2: Meals -->
+    <section id="tab-meals" class="tab-panel">
+      <p class="section-desc">此處與「5 天動線總覽」雙向即時同步。填寫後會自動儲存在瀏覽器本機；若要透過 GitHub Pages 分享最新內容，請先按右上角匯出純文字後再更新 HTML 預設值。</p>
+      <table class="meal-table">
+        <thead>
+          <tr>
+            <th>日期</th>
+            <th>餐別</th>
+            <th style="width: 32%;">店名 / 地點</th>
+            <th>店家簡短介紹 / 必點備註</th>
+          </tr>
+        </thead>
+        <tbody id="mealsTableBody"></tbody>
+      </table>
+    </section>
+
+    <!-- Tab 3: Budget -->
+    <section id="tab-budget" class="tab-panel">
+      <div class="budget-overview">
+        <div class="budget-stat">
+          <div class="label">設定總預算 (NT$)</div>
+          <input type="number" class="budget-input" id="budgetTotalInput" placeholder="例如 35000" min="0" />
+        </div>
+        <div class="budget-stat">
+          <div class="label">已記錄花費 (NT$)</div>
+          <div class="num" id="budgetSpent">NT$ 0</div>
+        </div>
+        <div class="budget-stat">
+          <div class="label">剩餘預算 (NT$)</div>
+          <div class="num" id="budgetRemain">NT$ 0</div>
+        </div>
+      </div>
+
+      <form class="budget-form" id="expenseForm">
+        <div>
+          <label for="expDay">天數</label>
+          <select id="expDay">
+            <option value="行前">行前</option>
+            <option value="Day 1">Day 1</option>
+            <option value="Day 2">Day 2</option>
+            <option value="Day 3">Day 3</option>
+            <option value="Day 4">Day 4</option>
+            <option value="Day 5">Day 5</option>
+          </select>
+        </div>
+        <div>
+          <label for="expTitle">項目說明</label>
+          <input type="text" id="expTitle" placeholder="例如：南海電鐵車票、大阪燒宵夜" required />
+        </div>
+        <div>
+          <label for="expAmount">金額 (NT$)</label>
+          <input type="number" id="expAmount" placeholder="0" min="0" required />
+        </div>
+        <button type="submit" class="btn btn-accent">新增花費</button>
+      </form>
+
+      <table class="expense-list">
+        <thead>
+          <tr>
+            <th style="width: 90px;">天數</th>
+            <th>項目</th>
+            <th style="width: 120px; text-align: right;">金額</th>
+            <th style="width: 60px;"></th>
+          </tr>
+        </thead>
+        <tbody id="expenseTableBody"></tbody>
+      </table>
+    </section>
+
+    <!-- Tab 4: Info -->
+    <section id="tab-info" class="tab-panel">
+      <div class="info-grid">
+        <div>
+          <div class="info-section">
+            <h2>航班與航廈資訊</h2>
+            <ul>
+              <li><strong>去程（2/24 三）：</strong>馬來西亞亞洲航空 AK170｜09:00 高雄小港國際機場（國際航廈）出發 → 13:10 抵達關西國際機場 <strong>第一航廈（T1）</strong></li>
+              <li><strong>回程（2/28 日）：</strong>台灣虎航 IT285｜11:30 關西國際機場 <strong>第一航廈（T1）</strong>出發 → 14:00 抵達高雄小港國際機場（國際航廈）</li>
+              <li><strong>報到提醒：</strong>Day 5 建議最晚 <strong>08:30–09:00</strong> 抵達關西機場 T1 報到託運。</li>
+            </ul>
+          </div>
+
+          <div class="info-section">
+            <h2>住宿資訊與 Day 1 動線提醒</h2>
+            <ul>
+              <li><strong>名稱：</strong>Tabi Time Tamadehigashi</li>
+              <li><strong>地址：</strong>1-chōme-8-24 Tamadehigashi, Nishinari Ward, Osaka, 557-0043</li>
+              <li><strong>周邊車站：</strong>南海電鐵「岸里玉出站」步行近；大阪地下鐵四橋線「玉出站」亦可步行抵達。</li>
+              <li><strong>Day 1 策略：</strong>先搭南海電鐵回住宿放行李，再輕裝搭車去心齋橋／道頓堀逛街，省去拖行李與找置物櫃的麻煩。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="info-section">
+            <h2>Day 2 環球影城入園時間軸</h2>
+            <ul>
+              <li><strong>官方開園：</strong>平日通常表定約 <strong>09:00</strong>（實際常視人潮提早 30–60 分鐘開放入園）。</li>
+              <li><strong>建議出發：</strong><strong>06:40–07:00</strong> 從 Tamadehigashi 民宿出發。</li>
+              <li><strong>預計抵達：</strong><strong>07:30–07:50</strong> 抵達園區門口安檢排隊，入園前於便利商店快速解決早餐。</li>
+              <li><strong>晚餐方向：</strong>回程可依體力擇一：CityWalk（出園即吃）、西九條站（轉乘 1 站平價在地）、難波／天王寺（選擇最多）。</li>
+            </ul>
+          </div>
+
+          <div class="info-section">
+            <h2>Day 3 勝尾寺車程與箕面瀑布注意事項</h2>
+            <ul>
+              <li><strong>出發與車程：</strong>建議 <strong>07:30–08:00</strong> 出門，單程總車程約 <strong>1 小時 15 分–1 小時 30 分</strong>，約 09:30 抵達勝尾寺。</li>
+              <li><strong>開放時間：</strong>箕面瀑布與步道為自然公園全天開放，但 <strong>2 月底傍晚天黑早、山區降溫快</strong>，建議 <strong>16:00 前</strong>下山往梅田。</li>
+              <li><strong>穿著建議：</strong>山區比市區低 2–4°C，建議洋蔥式保暖穿搭、防風外套與防滑好走的步行鞋／球鞋。</li>
+              <li><strong>禁止事項：</strong>嚴禁餵食或挑釁野生猴子（食物與塑膠袋請收進包包）、禁止亂丟垃圾、禁止飛空拍機及使用阻礙步道的腳架。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="reset-zone">
+        <span>所有修改皆自動儲存在本機瀏覽器（<code>localStorage</code>）。</span>
+        <button class="btn" id="resetBtn">清除所有自訂紀錄並恢復預設值</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast">已儲存</div>
+
+  <script>
+    const STORAGE_KEY = "osaka_trip_2027_v3";
+
+    const DEFAULT_DATA = {
+      days: [
+        {
+          id: "d1",
+          dayLabel: "Day 1",
+          date: "2/24 (三)",
+          theme: "抵達關西 → 回民宿放行李 → 心齋橋／道頓堀逛街",
+          stay: "宿：Tabi Time Tamadehigashi",
+          route: "09:00 高雄小港國際航廈出發 (AK170) → 13:10 關西 T1 → 南海電鐵回民宿放行李 → 16:00 輕裝出發逛心齋橋 PARCO／大丸・心齋橋筋 → 18:30 道頓堀固力果跑跑人＋晚餐 → 20:30 唐吉訶德採買 → 外帶大阪燒回民宿宵夜",
+          note: "先把 20:00 打烊的百貨與心齋橋筋排前面；唐吉訶德 24 小時留到最後。",
+          meals: [
+            { type: "晚餐", name: "道頓堀／難波周邊", desc: "逛完心齋橋後在這一帶找餐廳吃晚餐。" },
+            { type: "宵夜", name: "外帶大阪燒", desc: "回民宿享用（視當天情況決定排隊名店或隨手買，留意 L.O. 多在 21:30–22:00）。" }
+          ]
+        },
+        {
+          id: "d2",
+          dayLabel: "Day 2",
+          date: "2/25 (四)",
+          theme: "日本環球影城 USJ 全日",
+          stay: "宿：Tabi Time Tamadehigashi",
+          route: "06:40–07:00 出發 → 07:30–07:50 抵達環球影城門口排隊安檢（表定 09:00 開園，常提早 30–60 分鐘放行）→ 全日遊玩 → 回程擇一吃晚餐 → 返回民宿",
+          note: "",
+          meals: [
+            { type: "早餐", name: "便利商店", desc: "入園前快速解決。" },
+            { type: "午餐", name: "環球影城園區內", desc: "依當天動線在園區內餐廳或餐車解決。" },
+            { type: "晚餐", name: "回程擇一區域", desc: "CityWalk（出園即吃最省力）／西九條站（轉乘 1 站平價在地）／難波或天王寺（選擇最多）。" }
+          ]
+        },
+        {
+          id: "d3",
+          dayLabel: "Day 3",
+          date: "2/26 (五)",
+          theme: "勝尾寺・箕面瀑布 → 梅田晚餐",
+          stay: "宿：Tabi Time Tamadehigashi",
+          route: "07:30–08:00 從民宿出發（車程約 1 小時 15 分–1 小時 30 分）→ 09:30 抵達勝尾寺 → 轉往箕面瀑布散步 → 16:00 前沿箕面公園步道走到阪急箕面站 → 搭車前往梅田吃晚餐 → 返回民宿",
+          note: "2 月底山區偏冷，記得穿防滑好走的鞋與保暖防風外套，食物收好勿餵猴子。",
+          meals: [
+            { type: "早餐", name: "", desc: "" },
+            { type: "午餐", name: "", desc: "" },
+            { type: "晚餐", name: "梅田周邊", desc: "下山順路回市區找餐廳（阪急寶塚線／御堂筋線直達梅田）。" }
+          ]
+        },
+        {
+          id: "d4",
+          dayLabel: "Day 4",
+          date: "2/27 (六)",
+          theme: "黑門市場鰻魚飯 → 大阪城梅林 → 美國村／堀江 → 通天閣夜景",
+          stay: "宿：Tabi Time Tamadehigashi",
+          route: "08:45 黑門市場「鮮魚 魚豊」領號取餐（09:00 開門，週六有開）→ 10:00 大阪城公園／天守閣／梅林 → 下午補逛第一天沒逛完的美國村・堀江・難波 Parks → 傍晚至晚上新世界・通天閣夜景（離住宿最近）→ 返回民宿",
+          note: "週六 09:00 鮮魚 魚豊有開（週日公休）。店內無座位，建議領號後先逛市場，取餐可至市場內免費用餐區享用。",
+          meals: [
+            { type: "早餐", name: "鮮魚 魚豊（黑門市場）", desc: "週一至週六 09:00–16:30（週日公休）。建議 08:45–09:00 先領號碼牌，奶奶炭火現烤鰻魚飯約需 20 分鐘；無內用座位，可至附近免費用餐區坐著吃。" },
+            { type: "午餐", name: "大阪城／心齋橋／美國村周邊", desc: "可選 JO-TERRACE OSAKA、谷町四丁目，或直接搭地鐵到心齋橋／美國村吃。" },
+            { type: "晚餐", name: "通天閣／新世界周邊", desc: "串炸一條街或在地居酒屋，離西成區住宿最近，吃完直接回民宿。" }
+          ]
+        },
+        {
+          id: "d5",
+          dayLabel: "Day 5",
+          date: "2/28 (日)",
+          theme: "退房前往關西機場 → 返台",
+          stay: "返程：高雄小港國際航廈",
+          route: "清晨整理行李退房 → 搭南海電鐵前往關西機場第一航廈（建議 08:30–09:00 抵達報到）→ 11:30 虎航 IT285 起飛 → 14:00 抵達高雄小港機場國際航廈",
+          note: "",
+          meals: [
+            { type: "早餐", name: "", desc: "" },
+            { type: "午餐", name: "", desc: "" },
+            { type: "晚餐", name: "", desc: "" }
+          ]
+        }
+      ],
+      budgetTotal: 0,
+      expenses: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        const parsed = JSON.parse(raw);
+        if (!parsed.days || !Array.isArray(parsed.days)) {
+          return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        }
+        return parsed;
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+    }
+
+    let state = loadState();
+    let toastTimer = null;
+
+    function showToast(msg = "已儲存至本機") {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 1600);
+    }
+
+    function saveState(msg) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateBudgetUI();
+      if (msg) showToast(msg);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Tabs
+    document.querySelectorAll("nav button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function renderDays() {
+      const container = document.getElementById("daysContainer");
+      container.innerHTML = state.days.map((day, dIdx) => `
+        <article class="day-block">
+          <div class="day-header">
+            <div class="day-title-group">
+              <span class="day-number">${escapeHtml(day.dayLabel)}</span>
+              <span class="day-date">${escapeHtml(day.date)}</span>
+              <span class="day-theme">${escapeHtml(day.theme)}</span>
+            </div>
+            <div class="stay-tag">${escapeHtml(day.stay)}</div>
+          </div>
+          <div class="route-line">${escapeHtml(day.route)}</div>
+          <textarea
+            class="day-note-input"
+            data-day="${dIdx}"
+            placeholder="點擊新增 ${escapeHtml(day.dayLabel)} 自由備註 / 待確認事項..."
+          >${escapeHtml(day.note)}</textarea>
+          <div class="meals-inline">
+            ${day.meals.map((meal, mIdx) => `
+              <div class="meal-cell">
+                <div class="meal-label">${escapeHtml(meal.type)}</div>
+                <input
+                  type="text"
+                  data-sync="name"
+                  data-day="${dIdx}"
+                  data-meal="${mIdx}"
+                  value="${escapeHtml(meal.name)}"
+                  placeholder="店名或地區（留空）"
+                />
+                <textarea
+                  data-sync="desc"
+                  data-day="${dIdx}"
+                  data-meal="${mIdx}"
+                  placeholder="店家簡短介紹 / 必點備註..."
+                >${escapeHtml(meal.desc)}</textarea>
+              </div>
+            `).join("")}
+          </div>
+        </article>
+      `).join("");
+
+      container.querySelectorAll(".day-note-input").forEach(el => {
+        el.addEventListener("input", e => {
+          const dIdx = Number(e.target.dataset.day);
+          state.days[dIdx].note = e.target.value;
+          saveState();
+        });
+      });
+
+      container.querySelectorAll("[data-sync]").forEach(el => {
+        el.addEventListener("input", e => {
+          handleMealSync(e.target.dataset.day, e.target.dataset.meal, e.target.dataset.sync, e.target.value, "inline");
+        });
+      });
+    }
+
+    function renderMealsTable() {
+      const tbody = document.getElementById("mealsTableBody");
+      let rows = "";
+      state.days.forEach((day, dIdx) => {
+        day.meals.forEach((meal, mIdx) => {
+          rows += `
+            <tr>
+              <td class="day-col">${escapeHtml(day.dayLabel)}<br><span style="font-weight:400;font-size:0.8rem;color:var(--muted);">${escapeHtml(day.date)}</span></td>
+              <td class="type-col">${escapeHtml(meal.type)}</td>
+              <td>
+                <input
+                  type="text"
+                  data-tsync="name"
+                  data-day="${dIdx}"
+                  data-meal="${mIdx}"
+                  value="${escapeHtml(meal.name)}"
+                  placeholder="店名或地區（留空）"
+                />
+              </td>
+              <td>
+                <textarea
+                  data-tsync="desc"
+                  data-day="${dIdx}"
+                  data-meal="${mIdx}"
+                  placeholder="店家簡短介紹 / 必點備註..."
+                >${escapeHtml(meal.desc)}</textarea>
+              </td>
+            </tr>
+          `;
+        });
+      });
+      tbody.innerHTML = rows;
+
+      tbody.querySelectorAll("[data-tsync]").forEach(el => {
+        el.addEventListener("input", e => {
+          handleMealSync(e.target.dataset.day, e.target.dataset.meal, e.target.dataset.tsync, e.target.value, "table");
+        });
+      });
+    }
+
+    function handleMealSync(dIdxStr, mIdxStr, field, value, source) {
+      const dIdx = Number(dIdxStr);
+      const mIdx = Number(mIdxStr);
+      state.days[dIdx].meals[mIdx][field] = value;
+      saveState();
+
+      if (source === "inline") {
+        const target = document.querySelector(`[data-tsync="${field}"][data-day="${dIdx}"][data-meal="${mIdx}"]`);
+        if (target && target.value !== value) target.value = value;
+      } else {
+        const target = document.querySelector(`[data-sync="${field}"][data-day="${dIdx}"][data-meal="${mIdx}"]`);
+        if (target && target.value !== value) target.value = value;
+      }
+    }
+
+    // Budget
+    function formatNTD(n) {
+      return "NT$ " + Number(n || 0).toLocaleString("zh-TW");
+    }
+
+    function updateBudgetUI() {
+      const spent = (state.expenses || []).reduce((sum, item) => sum + Number(item.amount || 0), 0);
+      const total = Number(state.budgetTotal || 0);
+      const remain = total - spent;
+
+      document.getElementById("budgetSpent").textContent = formatNTD(spent);
+      document.getElementById("budgetRemain").textContent = total > 0 ? formatNTD(remain) : "NT$ —";
+      document.getElementById("budgetRemain").style.color = (total > 0 && remain < 0) ? "var(--accent)" : "var(--text)";
+
+      document.getElementById("topSpent").textContent = formatNTD(spent);
+      document.getElementById("topBudgetSub").textContent = total > 0
+        ? `總預算 ${formatNTD(total)}（剩餘 ${formatNTD(remain)}）`
+        : "尚未設定總預算";
+    }
+
+    function renderExpenses() {
+      const tbody = document.getElementById("expenseTableBody");
+      document.getElementById("budgetTotalInput").value = state.budgetTotal || "";
+
+      if (!state.expenses.length) {
+        tbody.innerHTML = `<tr><td colspan="4" style="color:var(--muted);padding:1.25rem 0.5rem;">目前尚無花費紀錄，可於上方新增。</td></tr>`;
+        updateBudgetUI();
+        return;
+      }
+
+      tbody.innerHTML = state.expenses.map((item, idx) => `
+        <tr>
+          <td>${escapeHtml(item.day)}</td>
+          <td>${escapeHtml(item.title)}</td>
+          <td class="amount-col">${formatNTD(item.amount)}</td>
+          <td style="text-align:right;"><button class="del-btn" data-del="${idx}" title="刪除">✕</button></td>
+        </tr>
+      `).join("");
+
+      tbody.querySelectorAll("[data-del]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          const idx = Number(e.target.dataset.del);
+          state.expenses.splice(idx, 1);
+          saveState("已刪除項目");
+          renderExpenses();
+        });
+      });
+
+      updateBudgetUI();
+    }
+
+    document.getElementById("budgetTotalInput").addEventListener("input", e => {
+      state.budgetTotal = Number(e.target.value || 0);
+      saveState();
+    });
+
+    document.getElementById("expenseForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const day = document.getElementById("expDay").value;
+      const title = document.getElementById("expTitle").value.trim();
+      const amount = Number(document.getElementById("expAmount").value || 0);
+      if (!title) return;
+      state.expenses.push({ day, title, amount });
+      document.getElementById("expTitle").value = "";
+      document.getElementById("expAmount").value = "";
+      saveState("已新增花費");
+      renderExpenses();
+    });
+
+    // Export TXT
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const lines = [
+        "【2027 大阪 5 天自由行】",
+        "去程：2/24 (三) 馬來西亞亞洲航空 AK170｜09:00 高雄小港國際航廈 → 13:10 關西 T1",
+        "回程：2/28 (日) 台灣虎航 IT285｜11:30 關西 T1 → 14:00 高雄小港國際航廈",
+        "住宿：Tabi Time Tamadehigashi（〒557-0043 大阪市西成區玉出東 1-8-24）",
+        ""
+      ];
+
+      state.days.forEach(d => {
+        lines.push(`=== ${d.dayLabel} ${d.date}｜${d.theme} ===`);
+        lines.push(`動線：${d.route}`);
+        if (d.note) lines.push(`備註：${d.note}`);
+        d.meals.forEach(m => {
+          const name = m.name || "（未填）";
+          const desc = m.desc ? ` — ${m.desc}` : "";
+          lines.push(`  · ${m.type}：${name}${desc}`);
+        });
+        lines.push("");
+      });
+
+      if (state.expenses.length) {
+        const spent = state.expenses.reduce((s, x) => s + Number(x.amount || 0), 0);
+        lines.push("=== 單人花費紀錄 ===");
+        if (state.budgetTotal > 0) lines.push(`總預算：${formatNTD(state.budgetTotal)}`);
+        lines.push(`已記錄花費：${formatNTD(spent)}`);
+        state.expenses.forEach(x => {
+          lines.push(`  · [${x.day}] ${x.title}：${formatNTD(x.amount)}`);
+        });
+      }
+
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "osaka_trip_2027.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("已匯出純文字行程");
+    });
+
+    // Reset (double click confirm)
+    let resetConfirm = false;
+    document.getElementById("resetBtn").addEventListener("click", e => {
+      if (!resetConfirm) {
+        resetConfirm = true;
+        e.target.textContent = "再點一次確認恢復預設值";
+        e.target.classList.add("btn-accent");
+        setTimeout(() => {
+          resetConfirm = false;
+          e.target.textContent = "清除所有自訂紀錄並恢復預設值";
+          e.target.classList.remove("btn-accent");
+        }, 4000);
+        return;
+      }
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      resetConfirm = false;
+      e.target.textContent = "清除所有自訂紀錄並恢復預設值";
+      e.target.classList.remove("btn-accent");
+      renderDays();
+      renderMealsTable();
+      renderExpenses();
+      showToast("已恢復預設內容");
+    });
+
+    // Init
+    renderDays();
+    renderMealsTable();
+    renderExpenses();
+  </script>
+</body>
+</html>
